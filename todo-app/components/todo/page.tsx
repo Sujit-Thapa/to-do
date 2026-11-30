@@ -11,6 +11,15 @@ const TodoApp = () => {
   const [task, setTask] = useState("");
   const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
 
+  const addTodo = () => {
+    if (!task.trim()) return;
+    setTodos([
+      ...todos,
+      { id: Date.now(), text: task, completed: false, createdAt: new Date() },
+    ]);
+    setTask("");
+  };
+
   const toggleTodo = (id: number) => {
     setTodos(
       todos.map((todo) =>
