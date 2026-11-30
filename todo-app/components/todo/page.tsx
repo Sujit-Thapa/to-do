@@ -11,25 +11,16 @@ const TodoApp = () => {
   const [task, setTask] = useState("");
   const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
 
-  const addTodo = () => {
-    if (!task.trim()) return;
-    setTodos([
-      ...todos,
-      { id: Date.now(), text: task, completed: false, createdAt: new Date() },
-    ]);
-    setTask("");
-  };
-
   const toggleTodo = (id: number) => {
     setTodos(
       todos.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+      ),
     );
   };
   const editTodo = (id: number, newText: string) => {
     setTodos(
-      todos.map((todo) => (todo.id === id ? { ...todo, text: newText } : todo))
+      todos.map((todo) => (todo.id === id ? { ...todo, text: newText } : todo)),
     );
   };
   const removeTodo = (id: number) => {
